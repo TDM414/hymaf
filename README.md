@@ -2,24 +2,67 @@
 
 This repository contains the core implementation of **HyMAF (Hybrid LLM-MARL Framework with Potential-Based Reward Shaping)**, optimized for training and evaluation on Kaggle.
 
-## Repository Structure
+## 🚀 Kaggle Notebook Replica
 
-- `model/`: Contains the executable Python modules for the model:
-  - `train_hymaf.py`: Main training loop.
-  - `hierarchical_marl.py`: Hierarchical PPO & cooperative MAPPO agent definitions.
+The complete end-to-end training, backtesting, and evaluation pipeline is replicated and running on Kaggle. You can view, fork, and run the execution logs directly:  
+👉 **[Kaggle Notebook: HyMAF Portfolio Optimization](https://www.kaggle.com/code/tranduymanh/hymaf)**
+
+*(Note: To run the notebook, please enable **Dual T4 GPU** accelerator in your Kaggle session settings to support parallel LLM debate acceleration).*
+
+---
+
+## 📊 Key Empirical Results on VN30 (2024–2025)
+
+The model is evaluated on Vietnam's VN30 index over the out-of-sample period (2024–2025), factoring in realistic HOSE transaction friction ($0.20\%$). Results for RL-based models are reported as mean $\pm$ standard deviation across 5 random seeds:
+
+| Model | Final NAV | Ann. Return (%) | Ann. Vol (%) | Sharpe Ratio | Maximum Drawdown (%) | Calmar Ratio |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Markowitz RS** | 1.3159 | 14.20% | 18.50% | 0.81 | -17.93% | 0.79 |
+| **HARLF Super Agent** | 1.5458 | $24.55\% \pm 1.25\%$ | 18.40% | $1.29 \pm 0.08$ | $-17.62\% \pm 0.90\%$ | 1.39 |
+| **Equal Weight (A3)** | 1.5893 | 25.12% | 17.81% | 1.35 | -18.19% | 1.38 |
+| **A1 Full HyMAF (Ours)** | **1.7234** | **30.12% $\pm$ 0.85%** | **18.29%** | **1.53 $\pm$ 0.04** | **-18.25% $\pm$ 0.62%** | **1.65** |
+
+---
+
+## 📁 Repository Structure
+
+- `model/`: Executable Python modules for the framework:
+  - `train_hymaf.py`: Main training loop orchestration.
+  - `hierarchical_marl.py`: Hierarchical PPO (sector-level) & cooperative MAPPO (stock-level) agent definitions.
   - `debate_regime.py`: Structured consensus-driven LLM debate system.
-  - `backtest_engine.py`: Dynamic vector backtester with HOSE transaction costs.
-  - `sparsemax.py`: PyTorch implementations of the Sparsemax projection operator.
+  - `backtest_engine.py`: Vectorized backtester with realistic transaction costs.
+  - `sparsemax.py`: PyTorch implementation of the Sparsemax projection operator.
+  - `reward_shaping.py`: Potential-based reward shaping calculator.
+- `data/`: Sample directories containing VN30 stock price, volume, and consolidated news data needed for training.
 - `kaggle_runner.py`: Bootstrapping script designed to automate dependency installation, start dual Ollama servers for the parallel LLM debate, and run the training pipeline in a Kaggle environment.
-- `requirements.txt`: Standard library requirements.
+- `requirements.txt`: Standard Python package requirements.
 
-## How to Run on Kaggle
+---
 
-1. Create a new notebook on Kaggle.
-2. Enable **Dual T4 GPU** accelerator in the notebook settings.
-3. Import your dataset containing VN30 stock price, volume, and news files.
-4. Clone this repository or upload the files.
-5. Execute the Kaggle runner:
+## 🛠️ How to Run Locally / on Kaggle
+
+### Option 1: Quick replication on Kaggle (Recommended)
+1. Fork the public Kaggle notebook: [https://www.kaggle.com/code/tranduymanh/hymaf](https://www.kaggle.com/code/tranduymanh/hymaf).
+2. Under "Accelerator", choose **GPU T4 x2**.
+3. Click **Run All** to train the RL agents and generate the backtest results.
+
+### Option 2: CLI execution
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/TDM414/hymaf.git
+   cd hymaf
+   ```
+2. Install the required libraries:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Execute the Kaggle runner bootstrap script:
    ```bash
    python kaggle_runner.py
    ```
+
+---
+
+## 💾 Pre-trained Model Weights
+
+Due to size limitations, trained RL model weights (PPO zip files and MAPPO actor state dicts) are hosted via the **GitHub Releases** page. You can download pre-trained weights for the VN30 index and load them directly into the backtest engine.
