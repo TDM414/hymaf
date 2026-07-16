@@ -8,3 +8,9 @@
 !model/
 !model/**
 !README.md
+
+# Explicitly ignore python compile cache and other temp files
+**/__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.log
