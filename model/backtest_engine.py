@@ -152,18 +152,37 @@ def run_ablation_study(price_df, test_weights_dict, output_excel_path):
     return df_summary
 
 def plot_ablation_comparison(results_dict, output_png):
-    plt.figure(figsize=(12, 7))
+    plt.figure(figsize=(10, 6))
+    
+    # Modern, vibrant color palette using strictly solid lines and no markers
+    styles = {
+        "A1_Full_HyMAF": {"color": "#1e88e5", "linewidth": 2.5},
+        "A2_No_LLM": {"color": "#e53935", "linewidth": 1.8},
+        "A3_Equal_Weight": {"color": "#4caf50", "linewidth": 1.8}
+    }
+    
     for name, df in results_dict.items():
-        plt.plot(df.index, df["Portfolio_Value"], label=name, linewidth=1.5)
+        # Plot ROI % instead of portfolio values
+        roi_series = (df["Portfolio_Value"] - 1.0) * 100
+        style = styles.get(name, {"color": "gray", "linewidth": 1.5})
+        plt.plot(
+            df.index, 
+            roi_series.values, 
+            label=f"{name} (ROI: {roi_series.iloc[-1]:.1f}%)",
+            color=style.get("color"),
+            linestyle="-",
+            linewidth=style.get("linewidth")
+        )
         
-    plt.title("Ablation Study: Portfolio Value Evolution (2024-2025 Test Period)")
-    plt.xlabel("Date")
-    plt.ylabel("Portfolio Value (Normalized)")
-    plt.legend(loc="upper left")
-    plt.grid(True, linestyle="--", alpha=0.6)
+    plt.title("Ablation Study: Cumulative ROI Comparison (2024-2025)", fontsize=13, fontweight='bold')
+    plt.xlabel("Date", fontsize=11)
+    plt.ylabel("Return on Investment (ROI %)", fontsize=11)
+    plt.legend(loc="upper left", fontsize=9)
+    plt.grid(True, linestyle="--", alpha=0.5)
+    plt.tight_layout()
     
     os.makedirs(os.path.dirname(output_png), exist_ok=True)
-    plt.savefig(output_png)
+    plt.savefig(output_png, dpi=300)
     plt.close()
     logging.info(f"Saved ablation comparative chart to {output_png}")
 

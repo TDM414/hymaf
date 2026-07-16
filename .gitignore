@@ -9,8 +9,22 @@
 !model/**
 !README.md
 
+# Include training data files specifically
+!data/
+!data/prices/
+!data/prices/**
+!data/news/
+!data/news/vn30_news_full.xlsx
+
 # Explicitly ignore python compile cache and other temp files
 **/__pycache__/
 *.pyc
 .ipynb_checkpoints/
 *.log
+
+# Ignore data results, caches, trained models
+data/results/
+data/cache/
+data/models/
+data/news/VN30/
+data/news/crawler_status.json
