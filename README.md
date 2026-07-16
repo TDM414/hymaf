@@ -56,10 +56,11 @@ The model is evaluated on Vietnam's VN30 index over the out-of-sample period (20
    ```bash
    pip install -r requirements.txt
    ```
-3. Execute the Kaggle runner bootstrap script:
+3. Execute the runner bootstrap script:
    ```bash
    python kaggle_runner.py
    ```
+   *(Note on Local Execution: The script `kaggle_runner.py` automatically detects your hardware configuration via PyTorch. In local environments, it will gracefully fallback to a single GPU or CPU Ollama instance if dual GPUs are not available, ensuring stable cross-platform execution).*
 
 ---
 
