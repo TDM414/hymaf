@@ -66,4 +66,7 @@ The model is evaluated on Vietnam's VN30 index over the out-of-sample period (20
 
 ## 💾 Pre-trained Model Weights
 
-Due to size limitations, trained RL model weights (PPO zip files and MAPPO actor state dicts) are hosted via the **GitHub Releases** page. You can download pre-trained weights for the VN30 index and load them directly into the backtest engine.
+Trained RL model weights (PPO zip files and MAPPO actor state dicts) are generated as outputs after executing the training pipeline. You can download these pre-trained weights directly from the **Output** tab of the replication Kaggle Notebook:  
+👉 **[Kaggle Notebook Outputs](https://www.kaggle.com/code/tranduymanh/hymaf/output)**
+
+Once downloaded, you can place them in your local `data/models/` directory to load them directly into the backtest engine for local evaluation.
