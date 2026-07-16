@@ -1,0 +1,10 @@
+# Ignore everything by default
+*
+
+# Do not ignore these specific files/directories
+!.gitignore
+!requirements.txt
+!kaggle_runner.py
+!model/
+!model/**
+!README.md
